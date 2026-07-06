@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="EarthArt is an interactive draggable and zoomable 3D Earth built for Cloudflare Pages."
+    />
+    <title>EarthArt</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="scene-panel" aria-label="可交互地球">
+        <canvas id="earth-canvas"></canvas>
+      </section>
+
+      <aside class="hud" aria-label="地球控制面板">
+        <div>
+          <p class="eyebrow">EarthArt</p>
+          <h1>把地球握在<br />指尖</h1>
+          <p class="lede">一颗由光影、云层与星野包裹的蓝色星球，在安静的轨道里缓慢呼吸。</p>
+        </div>
+
+        <div class="controls" aria-label="状态">
+          <div class="metric">
+            <span>旋转</span>
+            <strong id="rotation-status">自动</strong>
+          </div>
+          <div class="metric">
+            <span>缩放</span>
+            <strong id="zoom-status">1.00x</strong>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

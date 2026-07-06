@@ -1,0 +1,189 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #050816;
+  color: #f8fbff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#earth-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 65% 38%, rgba(64, 165, 255, 0.18), transparent 28rem),
+    radial-gradient(circle at 18% 22%, rgba(255, 224, 145, 0.11), transparent 18rem),
+    linear-gradient(145deg, #03050f 0%, #091021 45%, #060713 100%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  isolation: isolate;
+}
+
+.scene-panel {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+.scene-panel:active {
+  cursor: grabbing;
+}
+
+#earth-canvas {
+  display: block;
+  touch-action: none;
+}
+
+.hud {
+  position: absolute;
+  left: clamp(1rem, 4vw, 4rem);
+  bottom: clamp(1rem, 5vh, 3.25rem);
+  z-index: 2;
+  width: min(34rem, calc(100vw - 2rem));
+  display: grid;
+  gap: 1.15rem;
+  pointer-events: none;
+  text-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.75);
+}
+
+.hud::before {
+  content: "";
+  position: absolute;
+  inset: -1.4rem -1.6rem -1.15rem;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(3, 7, 18, 0.72), rgba(3, 7, 18, 0.5) 68%, transparent);
+  filter: blur(20px);
+}
+
+.eyebrow {
+  margin: 0 0 0.55rem;
+  color: #76d3ff;
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 12em;
+  margin: 0;
+  font-size: clamp(2.55rem, 5.2vw, 4.9rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.lede {
+  max-width: 36rem;
+  margin: 1rem 0 0;
+  color: rgba(244, 249, 255, 0.78);
+  font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+  line-height: 1.72;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.metric {
+  min-width: 6.8rem;
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.15rem 1rem 0.15rem 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.metric:last-child {
+  border-right: 0;
+}
+
+.metric span {
+  color: rgba(244, 249, 255, 0.64);
+  font-size: 0.75rem;
+}
+
+.metric strong {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+@media (max-width: 760px) {
+  body {
+    overflow: hidden;
+  }
+
+  .hud {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    width: auto;
+  }
+
+  .hud::before {
+    inset: -0.9rem;
+  }
+
+  h1 {
+    max-width: 9em;
+    font-size: clamp(2.25rem, 12vw, 3.3rem);
+  }
+
+  .lede {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .controls {
+    gap: 0.5rem;
+  }
+
+  .metric {
+    min-width: 7.25rem;
+    padding: 0.62rem 0.72rem;
+  }
+}
+
+@media (max-height: 640px) {
+  .hud {
+    gap: 0.8rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 8vh, 3.3rem);
+  }
+
+  .lede {
+    margin-top: 0.55rem;
+    line-height: 1.45;
+  }
+}
