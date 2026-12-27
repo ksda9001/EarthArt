@@ -4,6 +4,16 @@ English · [简体中文](README.md)
 
 An interactive 3D Earth made with Three.js and Vite. Procedurally generated terrain, clouds, star field and atmospheric glow create an artistic view from space.
 
+## First launch: check that the scene works
+
+Use Node.js 24 to install dependencies and open the local Vite address. No mapping key or backend server is required.
+
+1. Expect the globe on the canvas to rotate automatically, with rotation mode and zoom level in the status panel.
+2. Drag continuously with a mouse or one finger and watch the viewpoint move. Scroll or pinch to zoom and check the numeric label. Automatic rotation should resume approximately 2.4 seconds after interaction ends.
+3. To inspect the static build, run npm run build followed by npm run preview and open the printed local address. Output is dist/; no upload or deployment is needed.
+
+If the canvas is black, first check browser WebGL/GPU support, dev-server resource loading, console errors, and window dimensions. This procedurally generated scene is artistic; zoom and orbit are visual controls, not real geographic coordinates.
+
 ## Controls
 
 - Drag with the mouse or one finger to orbit; use the wheel or pinch to zoom.
